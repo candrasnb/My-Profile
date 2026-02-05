@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Candra Sinambela | Banking Automation Expert</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg: #030712;
+            --surface: #111827;
+            --primary: #6366f1;
+            --accent: #22d3ee;
+            --text-main: #f9fafb;
+            --text-dim: #9ca3af;
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        html { scroll-behavior: smooth; }
+        body { 
+            background: var(--bg); color: var(--text-main); 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- NAV BOTTOM --- */
+        nav {
+            position: fixed; bottom: 15px; left: 50%; transform: translateX(-50%);
+            width: 92%; max-width: 450px; height: 65px;
+            background: rgba(17, 24, 39, 0.8); backdrop-filter: blur(20px);
+            border: 1px solid var(--border); border-radius: 25px;
+            display: flex; justify-content: space-around; align-items: center;
+            z-index: 1000; box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+        nav a { color: var(--text-dim); font-size: 1.1rem; text-decoration: none; display: flex; flex-direction: column; align-items: center; gap: 4px; transition: 0.3s; }
+        nav a span { font-size: 0.6rem; font-weight: 600; text-transform: uppercase; }
+        nav a.active { color: var(--accent); transform: translateY(-5px); }
+
+        /* --- HERO WITH BACK-VIEW IMAGE --- */
+        .hero {
+            position: relative;
+            min-height: 80vh;
+            padding: 100px 25px 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            overflow: hidden;
+            background: radial-gradient(circle at 20% 30%, rgba(99, 102, 241, 0.15), transparent);
+        }
+
+        /* Elemen Gambar Membelakangi */
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 70%;
+            height: 100%;
+            background-image: url('https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=1471&auto=format&fit=crop'); 
+            background-size: cover;
+            background-position: center;
+            z-index: 1;
+            /* Masking agar menyatu dengan background gelap di kiri */
+            mask-image: linear-gradient(to left, rgba(0,0,0,1) 30%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to left, rgba(0,0,0,1) 30%, transparent 100%);
+            opacity: 0.5;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            max-width: 600px;
+        }
+
+        .hero h1 { font-size: 3.5rem; font-weight: 800; line-height: 1.1; margin-bottom: 15px; }
+        .hero h1 span { color: var(--primary); text-shadow: 0 0 20px rgba(99, 102, 241, 0.3); }
+        
+        .badge { 
+            display: inline-block; padding: 6px 12px; background: rgba(99, 102, 241, 0.2); 
+            border: 1px solid var(--primary); border-radius: 10px; 
+            color: var(--primary); font-size: 0.8rem; font-weight: 700; margin-bottom: 20px;
+        }
+
+        /* --- SECTION GENERIC --- */
+        section { padding: 60px 20px; max-width: 1000px; margin: 0 auto; }
+        .section-title { font-size: 1.8rem; font-weight: 800; margin-bottom: 25px; display: flex; align-items: center; gap: 10px; }
+        .section-title i { color: var(--accent); font-size: 1.4rem; }
+
+        /* --- CARDS --- */
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 24px; padding: 25px; margin-bottom: 20px;
+            transition: 0.3s;
+        }
+        .card:hover { border-color: var(--primary); transform: translateY(-5px); }
+
+        .experience-item { margin-bottom: 30px; position: relative; padding-left: 20px; border-left: 2px solid var(--primary); }
+        .exp-company { font-weight: 800; font-size: 1.1rem; color: var(--text-main); }
+        .exp-role { color: var(--accent); font-weight: 600; font-size: 0.9rem; margin-bottom: 8px; }
+        .exp-desc { color: var(--text-dim); font-size: 0.9rem; margin-top: 10px; list-style: none; }
+        .exp-desc li::before { content: "▹"; color: var(--accent); margin-right: 8px; }
+
+        /* --- SKILL BARS --- */
+        .skill-box { margin-bottom: 20px; }
+        .skill-header { display: flex; justify-content: space-between; margin-bottom: 8px; font-weight: 600; font-size: 0.9rem; }
+        .bar-bg { height: 8px; background: rgba(255,255,255,0.05); border-radius: 10px; overflow: hidden; }
+        .bar-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent)); width: 0; transition: 1.5s ease-in-out; }
+
+        /* --- PORTFOLIO --- */
+        .port-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .port-item { background: #1f2937; padding: 25px; border-radius: 18px; border: 1px solid transparent; transition: 0.3s; }
+        .port-item:hover { border-color: var(--accent); background: #262f3f; }
+        .port-item h4 { color: var(--accent); margin-bottom: 10px; font-size: 1.2rem; }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #000; padding: 80px 25px 120px; border-radius: 60px 60px 0 0; text-align: center;
+        }
+        .btn-wa { 
+            display: inline-flex; align-items: center; gap: 10px; background: #25d366; 
+            color: white; padding: 18px 35px; border-radius: 20px; text-decoration: none; font-weight: 700;
+            transition: 0.3s; box-shadow: 0 10px 20px rgba(37, 211, 102, 0.2);
+        }
+        .btn-wa:hover { transform: scale(1.05); }
+
+        /* --- ANIMATION --- */
+        @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        .animate { animation: slideUp 1s ease forwards; }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.8rem; }
+            .hero::after { width: 100%; opacity: 0.3; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#about" class="active"><i class="fa-solid fa-user-tie"></i><span>Profil</span></a>
+        <a href="#skills"><i class="fa-solid fa-code"></i><span>Skills</span></a>
+        <a href="#experience"><i class="fa-solid fa-briefcase"></i><span>Karir</span></a>
+        <a href="#portfolio"><i class="fa-solid fa-rocket"></i><span>Project</span></a>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content animate">
+            <div class="badge">E-PORTFOLIO 2026</div>
+            <h1>Candra<br><span>Sinambela</span></h1>
+            <p style="color: var(--text-dim); font-size: 1.2rem; margin-top: 15px; max-width: 400px;">
+                Expert dalam <b>Wealth Management</b> & <b>Banking Automation</b>. Spesialis pengubah proses manual menjadi sistem cerdas.
+            </p>
+        </div>
+    </header>
+
+    <section id="about" class="animate">
+        <h2 class="section-title"><i class="fa-solid fa-address-card"></i> Tentang Saya</h2>
+        <div class="card">
+            <p>
+                Profesional perbankan dengan pengalaman lebih dari <b>10 tahun</b> di bidang Wealth Management dan Wealth & Liabilities Operations. 
+                Saya memiliki gairah tinggi dalam <b>digital transformation</b> di dunia operasional. 
+                <br><br>
+                Keahlian utama saya adalah melakukan <b>automation proses kerja</b> menggunakan VBA Macro dan Python untuk meningkatkan efisiensi, 
+                akurasi data, dan kecepatan proses BAU secara signifikan.
+            </p>
+        </div>
+    </section>
+
+    <section id="skills">
+        <h2 class="section-title"><i class="fa-solid fa-gears"></i> Technical Skills</h2>
+        <div class="card">
+            <div class="skill-box">
+                <div class="skill-header"><span>VBA Macro Automation</span><span>90%</span></div>
+                <div class="bar-bg"><div class="bar-fill" style="width: 90%;"></div></div>
+            </div>
+            <div class="skill-box">
+                <div class="skill-header"><span>Python (Data Processing)</span><span>80%</span></div>
+                <div class="bar-bg"><div class="bar-fill" style="width: 80%;"></div></div>
+            </div>
+            <div class="skill-box">
+                <div class="skill-header"><span>Excel Expert (Power Query)</span><span>95%</span></div>
+                <div class="bar-bg"><div class="bar-fill" style="width: 95%;"></div></div>
+            </div>
+            <div class="skill-box">
+                <div class="skill-header"><span>Banking Operations & Audit</span><span>90%</span></div>
+                <div class="bar-bg"><div class="bar-fill" style="width: 90%;"></div></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience">
+        <h2 class="section-title"><i class="fa-solid fa-timeline"></i> Pengalaman Kerja</h2>
+        
+        <div class="experience-item">
+            <div class="exp-role">2018 – Sekarang</div>
+            <div class="exp-company">PT Bank DBS Indonesia</div>
+            <div style="font-size: 0.8rem; color: var(--accent);">Wealth & Liabilities Operations</div>
+            <ul class="exp-desc">
+                <li>Mengelola operasional harian untuk produk Wealth Management.</li>
+                <li>Mengembangkan tool automasi internal yang memangkas waktu kerja tim hingga 70%.</li>
+                <li>Memastikan kepatuhan terhadap regulasi perbankan yang ketat.</li>
+            </ul>
+        </div>
+
+        <div class="experience-item">
+            <div class="exp-role">Sebelumnya</div>
+            <div class="exp-company">PT Bank ANZ Indonesia</div>
+            <div style="font-size: 0.8rem; color: var(--accent);">Wealth Management Operations</div>
+            <ul class="exp-desc">
+                <li>Administrasi produk investasi dan pelaporan nasabah prioritas.</li>
+                <li>Rekonsiliasi data transaksi harian dengan akurasi tinggi.</li>
+            </ul>
+        </div>
+
+        <h2 class="section-title" style="margin-top: 40px;"><i class="fa-solid fa-graduation-cap"></i> Pendidikan</h2>
+        <div class="card">
+            <div class="exp-company">Universitas BSI</div>
+            <div class="exp-role">S1 – Sastra Inggris</div>
+            <p class="exp-desc">Fondasi komunikasi internasional untuk kolaborasi stakeholder global.</p>
+        </div>
+    </section>
+
+    <section id="portfolio">
+        <h2 class="section-title"><i class="fa-solid fa-code-branch"></i> Automation Portfolio</h2>
+        <div class="port-grid">
+            <div class="port-item">
+                <h4>Reconciliation Engine</h4>
+                <p class="exp-desc">Tool VBA Macro yang mencocokkan ribuan baris data dari berbagai sumber berbeda secara otomatis.</p>
+            </div>
+            <div class="port-item">
+                <h4>Reporting Automation</h4>
+                <p class="exp-desc">Sistem pelaporan sekali klik (One-click) untuk kebutuhan operasional harian dan persiapan audit.</p>
+            </div>
+            <div class="port-item">
+                <h4>Data Validation System</h4>
+                <p class="exp-desc">Mekanisme validasi otomatis yang mengurangi risiko human error pada input data kritikal.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-cta">
+            <h2 style="margin-bottom: 10px;">Mari Berkolaborasi</h2>
+            <p style="color: var(--text-dim); margin-bottom: 30px;">Siap membantu tim Anda mencapai efisiensi maksimal.</p>
+            <a href="https://wa.me/6285770030639" class="btn-wa">
+                <i class="fab fa-whatsapp"></i> Chat WhatsApp
+            </a>
+        </div>
+        
+        <p style="font-size: 0.9rem; color: var(--text-dim); margin-top: 40px;">
+            <i class="fa-solid fa-envelope"></i> Candra.sinambela@yahoo.com
+        </p>
+        <div style="margin-top: 40px; border-top: 1px solid var(--border); padding-top: 20px;">
+            <p style="font-size: 0.7rem; color: var(--text-dim);">
+                © 2026 CANDRA SINAMBELA. <br> BANKING AUTOMATION SPECIALIST.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Active Navigation & Scroll Observer
+        const sections = document.querySelectorAll('section, header');
+        const navLinks = document.querySelectorAll('nav a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 100) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(a => {
+                a.classList.remove('active');
+                if (a.getAttribute('href').includes(current)) {
+                    a.classList.add('active');
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
